@@ -8,16 +8,24 @@
 */
 
 type User = {
-  name: string;
-  surname: string;
-  email: string;
-  password: string;
+    name: string;
+    surname: string;
+    email: string;
+    password: string;
+};
+
+const defaultUser: User = {
+    name: '',
+    surname: '',
+    email: '',
+    password: '',
+};
+
+function createOrUpdateUser(initialValues: Partial<User>) {
+  return { ...defaultUser, ...initialValues };
 }
 
-function createOrUpdateUser(initialValues: User) {
-  // Оновлення користувача
-}
-
-createOrUpdateUser({ email: 'user@mail.com', password: 'password123' });
-
-export {};
+createOrUpdateUser({ 
+  email: 'user@mail.com', 
+  password: 'password123' 
+});
